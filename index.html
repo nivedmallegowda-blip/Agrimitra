@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriMitra Pro | Farmer Market Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌱 AgriMitra</h2>
+    <p class="side-subtitle">Farmer Market Assistant</p>
+
+    <nav>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#markets">📊 Market Prices</a>
+        <a href="#crops">🌾 Crops</a>
+        <a href="#turmeric">🟠 Turmeric</a>
+        <a href="#calculator">🧮 Profit Calculator</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>Smart Farming Technology</p>
+        <small>Student Project Prototype</small>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Farmer Market Dashboard</h1>
+            <p>Understand agricultural markets and compare crop prices.</p>
+        </div>
+        <span class="demo-tag">DEMO DATA</span>
+    </header>
+
+    <section id="dashboard" class="welcome">
+        <div>
+            <h2>Welcome to AgriMitra 🌱</h2>
+            <p>Find markets, compare prices and estimate your crop proceeds.</p>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📍</span>
+            <p>Districts</p>
+            <h2 id="districtCount">8</h2>
+        </div>
+        <div class="stat-card">
+            <span>🌾</span>
+            <p>Crop Categories</p>
+            <h2>{{ crops|length }}</h2>
+        </div>
+        <div class="stat-card">
+            <span>🏪</span>
+            <p>Sample Market Records</p>
+            <h2 id="recordCount">0</h2>
+        </div>
+    </section>
+
+    <section class="panel" id="markets">
+        <div class="section-heading">
+            <div>
+                <h2>APMC Market Price Explorer</h2>
+                <p>Choose your location and crop.</p>
+            </div>
+            <span class="demo-tag">Sample prices only</span>
+        </div>
+
+        <div class="filters">
+            <div>
+                <label>District</label>
+                <select id="district">
+                    <option value="">All districts</option>
+                    {% for district in districts %}
+                    <option value="{{ district }}">{{ district }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Crop</label>
+                <select id="crop">
+                    <option value="">All crops</option>
+                    {% for item in crops %}
+                    <option value="{{ item }}">{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>APMC Market</label>
+                <select id="market">
+                    <option value="">All markets</option>
+                </select>
+            </div>
+
+            <button onclick="loadPrices()">Search Markets</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>District</th>
+                        <th>Market</th>
+                        <th>Crop</th>
+                        <th>Variety</th>
+                        <th>Min ₹</th>
+                        <th>Max ₹</th>
+                        <th>Modal ₹</th>
+                    </tr>
+                </thead>
+                <tbody id="priceTable">
+                    <tr><td colspan="7">Loading market data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Prices are illustrative demonstration values per quintal, not verified current APMC prices.</p>
+    </section>
+
+    <section class="panel" id="crops">
+        <h2>Crop Explorer</h2>
+        <p>Explore the crops available in AgriMitra.</p>
+
+        <div class="crop-grid">
+            <div class="crop-card">🟠 <h3>Turmeric</h3><p>Variety and processing details</p></div>
+            <div class="crop-card">🌽 <h3>Maize</h3><p>Hybrid and local varieties</p></div>
+            <div class="crop-card">🌾 <h3>Paddy</h3><p>Grain quality and variety</p></div>
+            <div class="crop-card">🌿 <h3>Ragi</h3><p>Finger millet market</p></div>
+            <div class="crop-card">🥜 <h3>Groundnut</h3><p>Kernel quality and grade</p></div>
+            <div class="crop-card">🧅 <h3>Onion</h3><p>Size and quality grades</p></div>
+        </div>
+    </section>
+
+    <section class="panel turmeric-panel" id="turmeric">
+        <h2>🟠 Turmeric Intelligence</h2>
+        <p>Record important turmeric crop information.</p>
+
+        <div class="filters">
+            <div>
+                <label>Turmeric Variety</label>
+                <select id="turmericVariety">
+                    <option>Local Karnataka</option>
+                    <option>Salem</option>
+                    <option>Erode</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Processing</label>
+                <select id="processing">
+                    <option>Sun dried</option>
+                    <option>Machine dried</option>
+                    <option>Not processed</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Finish</label>
+                <select id="finish">
+                    <option>Unpolished</option>
+                    <option>Polished</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Curcumin Testing</label>
+                <select id="curcumin">
+                    <option>Not tested</option>
+                    <option>Tested</option>
+                </select>
+            </div>
+        </div>
+        <p class="note">This is a crop-information prototype, not a laboratory quality certification.</p>
+    </section>
+
+    <section class="panel" id="calculator">
+        <h2>Farmer Profit Calculator</h2>
+        <p>Estimate proceeds after transportation and other expenses.</p>
+
+        <div class="calculator-grid">
+            <div>
+                <label>Quantity (Quintals)</label>
+                <input type="number" id="quantity" value="10" min="0.01">
+            </div>
+            <div>
+                <label>Expected Price (₹ / Quintal)</label>
+                <input type="number" id="price" value="9500" min="0">
+            </div>
+            <div>
+                <label>Transportation (₹)</label>
+                <input type="number" id="transport" value="1000" min="0">
+            </div>
+            <div>
+                <label>Other Expenses (₹)</label>
+                <input type="number" id="otherCosts" value="500" min="0">
+            </div>
+        </div>
+
+        <button onclick="calculateProfit()">Calculate Proceeds</button>
+
+        <div class="result-box" id="profitResult">
+            Enter your details and calculate estimated proceeds.
+        </div>
+    </section>
+
+    <footer>
+        <h3>🌱 AgriMitra Pro</h3>
+        <p>Smart Farmer Market Price Assistant | College Project Prototype</p>
+        <small>Demonstration data only. Not a live trading or procurement service.</small>
+    </footer>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
