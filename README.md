@@ -46,7 +46,7 @@ AgriMitra/
 
 1. Clone the repository:
 
-   git clone https://github.com/YOUR-USERNAME/AgriMitra.git
+   git clone https://github.com/nivedmallegowda-blip/AgriMitra.git
 
 2. Open the project folder:
 
